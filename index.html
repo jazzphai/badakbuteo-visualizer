@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바닥부터 · Hook Visualizer</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#ffe9f4;color:#382047;--acid:#bcfa9e}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(12px,4vw,54px)}
+main{width:min(1120px,100%);border:1px solid #a670ae;background:#fff7fb;border-radius:29px;overflow:hidden;box-shadow:0 10px 0 #ddb8e5,0 24px 68px #86517c38}
+.stage{position:relative;isolation:isolate;height:clamp(380px,65vh,670px);overflow:hidden;background:#eedcff}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.title{position:absolute;top:clamp(18px,4vw,46px);left:clamp(18px,4vw,46px);pointer-events:none}
+h1{font-weight:950;font-size:clamp(3rem,8vw,7rem);letter-spacing:-.08em;line-height:.96;margin:.15em 0;text-shadow:3px 4px 0 #fff6fa}
+.meta,.time{font:600 .85rem ui-monospace,monospace;letter-spacing:.08em;color:#694575}
+.meta{color:#824995}.controls{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(9px,2vw,24px);padding:clamp(13px,2.5vw,23px)}
+button{font:inherit;cursor:pointer;background:none;border:1px solid #aa82b0;color:inherit;border-radius:16px;min-height:46px;padding:0 13px}button:hover,button[aria-pressed=true]{border-color:#784385;color:#784385}
+#play{min-width:94px;background:var(--acid);color:#302040;border-color:#80b478;font-weight:800}
+.timeline{display:grid;gap:6px;min-width:0}.time{display:flex;justify-content:space-between}
+input{width:100%;margin:0;accent-color:var(--acid);cursor:pointer}
+#status{padding:0 16px;color:#8b3658}#status:empty{display:none}
+@media(max-width:430px){.controls{gap:8px}#play{min-width:70px}button{padding:0 8px}.stage{height:58svh}}
+</style>
+</head>
+<body>
+<main>
+<section class="stage" aria-label="음악에 반응하는 비주얼라이저">
+ <canvas aria-hidden="true"></canvas>
+ <div class="title"><div class="meta">HOOK / 112 BPM</div><h1>바닥부터</h1></div>
+</section>
+<section class="controls" aria-label="재생 컨트롤">
+ <button id="play" type="button">▶ 재생</button>
+ <div class="timeline">
+  <input id="seek" type="range" min="0" max="1" step=".01" value="0" aria-label="재생 위치">
+  <div class="time"><span id="elapsed">0:00</span><span id="total">1:10</span></div>
+ </div>
+ <button id="loop" type="button" aria-pressed="false">반복</button>
+</section>
+<p id="status" role="status"></p>
+<audio preload="metadata"></audio>
+</main>
+<script src="audio.js"></script>
+<script src="visualizer.js"></script>
+</body>
+</html>
